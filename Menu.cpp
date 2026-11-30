@@ -7,6 +7,7 @@
 
 #include "Trie.h"
 #include "Dijkstra.h"
+#include "Mochila.h"
 
 #define FIN_COLOR   "\033[0m"
 #define ROJO         "\x1b[38;2;255;0;0m"
@@ -143,7 +144,8 @@ int Menu::Correr(int argc, char* argv[]) {
             break;
         }
         case 4: {
-            cout << "Seleccionado 4\n";
+            Mochila* mch = new Mochila(L"mochila.txt");
+            delete mch;
             esperarenter();
             break;
         }

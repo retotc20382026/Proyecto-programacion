@@ -54,8 +54,7 @@ vector<wstring> LecturaArchivo::leerTrie(const wstring& arch) {
     return lista;
 }
 
-bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& aristas,
-    vector<vector<pair<int, int>>>& ady) {
+bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& aristas,vector<vector<pair<int, int>>>& ady) {
     std::string contenido;
     if (leerarchivo(base / arch, contenido)) {
         istringstream in(contenido);
@@ -66,6 +65,23 @@ bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& arist
             in >> orig >> dest >> peso;
             ady[orig].push_back({ dest, peso });
             ady[dest].push_back({ orig, peso });
+        }
+        return true;
+    }
+    return false;
+}
+
+bool LecturaArchivo::leerMochila(const wstring& arch, vector<int>& pss, vector<float>& cst) {
+    pss.clear();
+    cst.clear();
+    std::string contenido;
+    if (leerarchivo(base / arch, contenido)) {
+        istringstream in(contenido);
+        int p;
+        float c;
+        while (in >> p >> c) {
+            pss.push_back(p);
+            cst.push_back(c);
         }
         return true;
     }

@@ -22,5 +22,6 @@ public:
 	static fs::path directorioBase(const char* argv0);
 	static vector<wstring> leerTrie(const wstring& arch);
 	static bool leerDijkstra(const wstring& arch, int& vertices, int& aristas,vector<vector<pair<int, int>>>& ady);
+	static bool leerMochila(const wstring& arch, vector<int>& pss, vector<float>& cst);
 };
 
