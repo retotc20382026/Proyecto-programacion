@@ -5,6 +5,7 @@
 #include <sstream>
 #include <cstdlib>
 
+#include "Kruskal.h"
 #include "Trie.h"
 #include "Dijkstra.h"
 #include "Mochila.h"
@@ -139,7 +140,8 @@ int Menu::Correr(int argc, char* argv[]) {
               break;
         }
         case 3: {
-            cout << "Seleccionado 3\n";
+            Kruskal* krsk = new Kruskal(L"kruskal.txt");
+            delete krsk;
             esperarenter();
             break;
         }

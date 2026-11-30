@@ -19,12 +19,12 @@ void Mochila::mtdmochila(const Objeto* objs, int n, int lim) {
         int tmñ = lim + 1;
         float* dp = new float[n*tmñ]();
 
-        for (int j = 0; j <= lim; ++j) {
+        for (int j = 0; j <= lim; j++) {
             dp[0 * tmñ + j] = (objs[0].peso <= j) ? objs[0].costo : 0.0f;
         }
 
-        for (int i = 1; i < n; ++i) {
-            for (int j = 0; j <= lim; ++j) {
+        for (int i = 1; i < n; i++) {
+            for (int j = 0; j <= lim; j++) {
                 dp[i * tmñ + j] = dp[(i - 1) * tmñ + j];
                 if (objs[i].peso <= j) {
                     dp[i * tmñ + j] = std::max(dp[i * tmñ + j],objs[i].costo + dp[(i - 1) * tmñ + (j - objs[i].peso)]);
@@ -36,7 +36,7 @@ void Mochila::mtdmochila(const Objeto* objs, int n, int lim) {
         std::cout << "Suministros cargados: ";
 
         int j = lim;
-        for (int i = n - 1; i >= 0; --i) {
+        for (int i = n - 1; i >= 0; i--) {
             bool incluido = false;
 
             if (i == 0) {

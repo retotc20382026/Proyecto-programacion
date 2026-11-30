@@ -71,6 +71,25 @@ bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& arist
     return false;
 }
 
+bool LecturaArchivo::leerKruskal(const wstring& arch, vector<char>& inic, vector<char>& fin, vector<int>& nums) {
+    inic.clear();
+    fin.clear();
+    nums.clear();
+    std::string contenido;
+    if (leerarchivo(base / arch, contenido)) {
+        istringstream in(contenido);
+        char inicc, finn;
+        int n;
+        while (in >> inicc >> finn >> n) {
+            inic.push_back(inicc);
+            fin.push_back(finn);
+            nums.push_back(n);
+        }
+        return true;
+    }
+    return false;
+}
+
 bool LecturaArchivo::leerMochila(const wstring& arch, vector<int>& pss, vector<float>& cst) {
     pss.clear();
     cst.clear();
