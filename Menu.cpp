@@ -11,6 +11,7 @@
 #include "Dijkstra.h"
 #include "Kruskal.h"
 #include "Mochila.h"
+#include "AgenteViajero.h"
 
 
 #define FIN_COLOR   "\033[0m"
@@ -170,7 +171,7 @@ int Menu::Correr(int argc, char* argv[]) {
             break;
         }
         case 8: {
-            //Implementar Agente Viajero
+            AgenteViajero::UtilizarAgenteViajero(L"agenteviajero.txt");
             esperarenter();
             break;
         }

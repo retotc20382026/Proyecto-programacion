@@ -116,3 +116,7 @@ bool LecturaArchivo::leerMochila(const wstring& arch, vector<int>& pss, vector<f
     }
     return false;
 }
+
+void LecturaArchivo::leerAgenteViajero(const wstring& arch, vector<vector<int>>& mat) {
+
+}

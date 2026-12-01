@@ -25,5 +25,6 @@ public:
 	static bool leerDijkstra(const wstring& arch, int& vertices, int& aristas,vector<vector<pair<int, int>>>& ady);
 	static bool leerKruskal(const wstring& arch, vector<char>& inic, vector<char>& fin, vector<int>& nums);
 	static bool leerMochila(const wstring& arch, vector<int>& pss, vector<float>& cst);
+	static void leerAgenteViajero(const wstring& arch, vector<vector<int>>& mat);
 };
 
