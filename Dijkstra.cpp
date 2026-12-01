@@ -61,7 +61,7 @@ bool Dijkstra::dijkstramtd(const vector<vector<pair<int, int>>>& ady, const int 
 
 }
 
-Dijkstra::Dijkstra(wstring arch) {
+void Dijkstra::UtilizarDijkstra(const wstring& arch) {
     int vertices, aristas, inic, fin;
     vector<vector<pair<int, int>>> ady;
     if (LecturaArchivo::leerDijkstra(arch, vertices, aristas, ady)) {

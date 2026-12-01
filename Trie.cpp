@@ -71,10 +71,10 @@ vector<wstring> Trie::autocompletar(TrieNodo* raiz, const wstring& prefijo) {
 }
 
 
-Trie::Trie(wstring arch) {
-    this->clls = LecturaArchivo::leerTrie(arch);
+void Trie::UtilizarTrie(const wstring& arch) {
+    vector<wstring> clls = LecturaArchivo::leerTrie(arch);
     TrieNodo* raiz = new TrieNodo();
-    for (const auto& c : this->clls) {
+    for (const auto& c : clls) {
         insertar(raiz, c);
     }
     wstring prefijo;

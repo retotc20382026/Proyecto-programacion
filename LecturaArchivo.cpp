@@ -54,6 +54,16 @@ vector<wstring> LecturaArchivo::leerTrie(const wstring& arch) {
     return lista;
 }
 
+string LecturaArchivo::leerKMP(const wstring& arch) {
+    std::string contenido;
+    string res;
+    if (leerarchivo(base / arch, contenido)) {
+        istringstream in(contenido);
+        in >> res;
+    }
+    return res;
+}
+
 bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& aristas,vector<vector<pair<int, int>>>& ady) {
     std::string contenido;
     if (leerarchivo(base / arch, contenido)) {

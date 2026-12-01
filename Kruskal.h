@@ -12,6 +12,6 @@ private:
 	static bool unir(int a, int b);
 	static void mtdkruskal(std::vector<Arista>& aristas);
 public:
-	Kruskal(std::wstring arch);
+	static void UtilizarKruskal(const std::wstring& arch);
 };
 

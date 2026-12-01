@@ -5,10 +5,13 @@
 #include <sstream>
 #include <cstdlib>
 
-#include "Kruskal.h"
+
 #include "Trie.h"
+#include "KMP.h"
 #include "Dijkstra.h"
+#include "Kruskal.h"
 #include "Mochila.h"
+
 
 #define FIN_COLOR   "\033[0m"
 #define ROJO         "\x1b[38;2;255;0;0m"
@@ -132,19 +135,17 @@ int Menu::Correr(int argc, char* argv[]) {
         respuesta -= 48;
         switch (respuesta) {
         case 1: {
-            Trie* tr = new Trie(L"trie.txt");
-            delete tr;
+            Trie::UtilizarTrie(L"trie.txt");
             esperarenter();
             break;
         }
         case 2: {
-            //Implementar KMP
+            KMP::UtilizarKMP(L"kmp.txt");
             esperarenter();
             break;
         }
         case 3: {
-              Dijkstra* dj = new Dijkstra(L"dijkstra.txt");
-              delete dj;
+              Dijkstra::UtilizarDijkstra(L"dijkstra.txt");
               esperarenter();
               break;
         }
@@ -154,8 +155,7 @@ int Menu::Correr(int argc, char* argv[]) {
             break;
         }
         case 5: {
-            Kruskal* krsk = new Kruskal(L"kruskal.txt");
-            delete krsk;
+            Kruskal::UtilizarKruskal(L"kruskal.txt");
             esperarenter();
             break;
         }
@@ -165,8 +165,7 @@ int Menu::Correr(int argc, char* argv[]) {
             break;
         }
         case 7: {
-            Mochila* mch = new Mochila(L"mochila.txt");
-            delete mch;
+            Mochila::UtilizarMochila(L"mochila.txt");
             esperarenter();
             break;
         }

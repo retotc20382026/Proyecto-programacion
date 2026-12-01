@@ -7,7 +7,7 @@ class Trie
 {
 private:
     static const wstring CARACTERES;
-    vector<wstring> clls;
+    
     struct TrieNodo {
         TrieNodo* hjs[64];
         TrieNodo() {
@@ -37,6 +37,6 @@ private:
     static vector<wstring> autocompletar(TrieNodo* raiz, const wstring& prefijo);
 
 public:
-    Trie(wstring arch);
+    static void UtilizarTrie(const wstring& arch);
 };
 

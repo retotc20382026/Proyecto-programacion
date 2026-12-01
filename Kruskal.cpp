@@ -41,7 +41,7 @@ void Kruskal::mtdkruskal(vector<Arista>& aristas) {
     cout << "Presupuesto total: " << presupuesto << "\n";
 }
 
-Kruskal::Kruskal(wstring arch) {
+void Kruskal::UtilizarKruskal(const wstring& arch) {
     vector<char> inic;
     vector<char> fin;
     vector<int> nums;

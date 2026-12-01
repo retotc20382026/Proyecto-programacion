@@ -56,7 +56,7 @@ void Mochila::mtdmochila(const Objeto* objs, int n, int lim) {
     }
 }
 
-Mochila::Mochila(wstring arch) {
+void Mochila::UtilizarMochila(const wstring& arch) {
     int lim;
     cin >> lim;
     

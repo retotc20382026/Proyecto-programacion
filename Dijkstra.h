@@ -13,6 +13,6 @@ private:
 
     static bool dijkstramtd(const vector<vector<pair<int, int>>>& ady, const int nt, const int inic, const int fin, vector<int>& ruta, int& costo);
 public:
-    Dijkstra(wstring arch);
+    static void UtilizarDijkstra(const wstring& arch);
 };
 
