@@ -126,7 +126,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AgenteViajero.cpp" />
+    <ClCompile Include="DAG.cpp" />
     <ClCompile Include="Dijkstra.cpp" />
+    <ClCompile Include="FordFulkerson.cpp" />
+    <ClCompile Include="KMP.cpp" />
     <ClCompile Include="Kruskal.cpp" />
     <ClCompile Include="LecturaArchivo.cpp" />
     <ClCompile Include="Menu.cpp" />
@@ -135,7 +139,11 @@
     <ClCompile Include="Trie.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AgenteViajero.h" />
+    <ClInclude Include="DAG.h" />
     <ClInclude Include="Dijkstra.h" />
+    <ClInclude Include="FordFulkerson.h" />
+    <ClInclude Include="KMP.h" />
     <ClInclude Include="Kruskal.h" />
     <ClInclude Include="LecturaArchivo.h" />
     <ClInclude Include="Menu.h" />

@@ -28,6 +28,18 @@
     <Filter Include="Source Files\caracteristicas\Dijkstra">
       <UniqueIdentifier>{6ccbee92-8020-459b-9a18-e85fc965b9e2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\caracteristicas\KMP">
+      <UniqueIdentifier>{c58935d8-c125-494a-a30c-1c56fb4c8ff1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\caracteristicas\DAG">
+      <UniqueIdentifier>{15674ada-f1bf-4053-b34c-e3fc99372edf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\caracteristicas\FordFulkerson">
+      <UniqueIdentifier>{d3db13fe-89e8-41c5-b873-3a7233c856fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\caracteristicas\AgenteViajero">
+      <UniqueIdentifier>{56aef128-1824-48fb-a6aa-82dab051d55b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -51,6 +63,18 @@
     <ClCompile Include="LecturaArchivo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="KMP.cpp">
+      <Filter>Source Files\caracteristicas\KMP</Filter>
+    </ClCompile>
+    <ClCompile Include="DAG.cpp">
+      <Filter>Source Files\caracteristicas\DAG</Filter>
+    </ClCompile>
+    <ClCompile Include="FordFulkerson.cpp">
+      <Filter>Source Files\caracteristicas\FordFulkerson</Filter>
+    </ClCompile>
+    <ClCompile Include="AgenteViajero.cpp">
+      <Filter>Source Files\caracteristicas\AgenteViajero</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Dijkstra.h">
@@ -69,6 +93,18 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="LecturaArchivo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="KMP.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DAG.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FordFulkerson.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AgenteViajero.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
