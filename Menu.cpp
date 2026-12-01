@@ -120,9 +120,13 @@ int Menu::Correr(int argc, char* argv[]) {
         limpiar();
         imprimirportada();
         cout << BLANCO <<"1.- |       Trie        |\n"
-        "2.- |     Dijkstra      |\n"
-        "3.- |      Kruskal      |\n"
-        "4.- |      Mochila      |\n"<< FIN_COLOR;
+        "2.- |       KMP         |\n"
+        "3.- |     Dijkstra      |\n"
+        "4.- |       DAG         |\n"
+        "5.- |      Kruskal      |\n"
+        "6.- |  Ford-Fulkerson   |\n"
+        "7.- |      Mochila      |\n"
+        "8.- |   Agente Viajero  |\n"<< FIN_COLOR;
         cout << ROJO<<"0.- |       Salir       | -->\n\n"<< FIN_COLOR;
         cin >> respuesta;
         respuesta -= 48;
@@ -134,20 +138,40 @@ int Menu::Correr(int argc, char* argv[]) {
             break;
         }
         case 2: {
+            //Implementar KMP
+            esperarenter();
+            break;
+        }
+        case 3: {
               Dijkstra* dj = new Dijkstra(L"dijkstra.txt");
               delete dj;
               esperarenter();
               break;
         }
-        case 3: {
+        case 4: {
+            //Implementar DAG
+            esperarenter();
+            break;
+        }
+        case 5: {
             Kruskal* krsk = new Kruskal(L"kruskal.txt");
             delete krsk;
             esperarenter();
             break;
         }
-        case 4: {
+        case 6: {
+            //Implementar Ford-Fulkerson
+            esperarenter();
+            break;
+        }
+        case 7: {
             Mochila* mch = new Mochila(L"mochila.txt");
             delete mch;
+            esperarenter();
+            break;
+        }
+        case 8: {
+            //Implementar Agente Viajero
             esperarenter();
             break;
         }
