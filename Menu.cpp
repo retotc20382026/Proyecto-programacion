@@ -129,50 +129,43 @@ int Menu::Correr(int argc, char* argv[]) {
         switch (respuesta) {
         case 1: {
             Trie::UtilizarTrie(L"trie.txt");
-            esperarenter();
             break;
         }
         case 2: {
             KMP::UtilizarKMP(L"kmp.txt");
-            esperarenter();
             break;
         }
         case 3: {
               Dijkstra::UtilizarDijkstra(L"calles.csv");
-              esperarenter();
               break;
         }
         case 4: {
             DAG::UtilizarDAG(L"dag.txt");
-            esperarenter();
             break;
         }
         case 5: {
             Kruskal::UtilizarKruskal(L"kruskal.txt");
-            esperarenter();
             break;
         }
         case 6: {
             FordFulkerson::UtilizarFordFulkerson(L"fordfulkerson.txt");
-            esperarenter();
             break;
         }
         case 7: {
             Mochila::UtilizarMochila(L"mochila.txt");
-            esperarenter();
             break;
         }
         case 8: {
             AgenteViajero::UtilizarAgenteViajero(L"agenteviajero.txt");
-            esperarenter();
             break;
         }
         case 0:
-            cout << "Salida\n";
             continuar = false;
             break;
         }
-        
+        if (respuesta != 0) {
+            esperarenter();
+        }
         cout << "\n";
     }
     return 0;
