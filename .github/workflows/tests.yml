@@ -1,5 +1,7 @@
 name: Pruebas unitarias
 
+# Corre cada vez que se abre o actualiza un Pull Request hacia la rama principal (main).
+# workflow_dispatch permite ademas lanzarlo a mano desde la pestana Actions.
 on:
   pull_request:
     branches: [ main ]
@@ -15,7 +17,8 @@ jobs:
       - name: Compilar las pruebas
         run: |
           g++ -std=c++17 -Wall -o pruebas tests/pruebas.cpp \
-            LecturaArchivo.cpp Trie.cpp KMP.cpp Dijkstra.cpp Kruskal.cpp Mochila.cpp
+            LecturaArchivo.cpp Trie.cpp KMP.cpp Dijkstra.cpp Kruskal.cpp Mochila.cpp \
+            DAG.cpp FordFulkerson.cpp AgenteViajero.cpp
 
       - name: Ejecutar las pruebas
         run: ./pruebas
