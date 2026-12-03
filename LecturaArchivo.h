@@ -24,8 +24,8 @@ public:
 	static vector<wstring> leerTrie(const wstring& arch);
 	static string leerKMP(const wstring& arch);
 	static bool leerDijkstra(const wstring& arch, int& vertices, int& aristas,vector<vector<pair<int, int>>>& ady);
-	static bool leerKruskal(const wstring& arch, vector<char>& inic, vector<char>& fin, vector<int>& nums);
+	static bool leerKruskal(const wstring& arch, int& vertices, vector<int>& inic, vector<int>& fin, vector<int>& nums);
 	static bool leerMochila(const wstring& arch, vector<int>& pss, vector<float>& cst);
-	static void leerAgenteViajero(const wstring& arch, vector<vector<int>>& mat);
+	static bool leerAgenteViajero(const wstring& arch, vector<vector<int>>& mat);
 };
 
