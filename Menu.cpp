@@ -110,16 +110,6 @@ bool Menu::leerarchivo(const fs::path& ruta, std::string& cad) {
 }
 
 int Menu::Correr(int argc, char* argv[]) {
-    /*
-    fs::path base = directorioBase(argc > 0 ? argv[0] : nullptr);
-    std::string archivotxt;
-    if (leerarchivo(base / "archivo.txt", archivotxt)) {
-        return 0;
-    }
-    else {
-        return -666;
-    }
-    */
     char respuesta = 0;
     bool continuar = true;
     while (continuar) {
@@ -148,7 +138,7 @@ int Menu::Correr(int argc, char* argv[]) {
             break;
         }
         case 3: {
-              Dijkstra::UtilizarDijkstra(L"dijkstra.txt");
+              Dijkstra::UtilizarDijkstra(L"calles.csv");
               esperarenter();
               break;
         }

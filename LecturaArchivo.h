@@ -13,7 +13,7 @@ namespace fs = std::filesystem;
 class LecturaArchivo
 {
 private:
-	
+	static bool terminaconCSV(const std::wstring& str);
 	static bool leerarchivo(const fs::path& ruta, std::string& cad);
 	static wstring stringawstring(const string& s);
 public:

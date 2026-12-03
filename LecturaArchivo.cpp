@@ -2,10 +2,16 @@
 
 
 #include <cstdint>
-
+#include <map>
 
 
 fs::path LecturaArchivo::base;
+
+bool LecturaArchivo::terminaconCSV(const std::wstring& str) {
+    std::wstring suffix = L".csv";
+    if (str.length() < suffix.length()) return false;
+    return str.compare(str.length() - suffix.length(), suffix.length(), suffix) == 0;
+}
 
 fs::path LecturaArchivo::directorioBase(const char* argv0) {
     std::error_code ec;
@@ -64,9 +70,69 @@ string LecturaArchivo::leerKMP(const wstring& arch) {
     return res;
 }
 
-bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& aristas,vector<vector<pair<int, int>>>& ady) {
+bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& aristas,
+    vector<vector<pair<int, int>>>& ady) {
     std::string contenido;
     if (leerarchivo(base / arch, contenido)) {
+        if (terminaconCSV(arch)) {
+            istringstream in(contenido);
+            string linea;
+
+            if (!getline(in, linea)) return false;
+
+            struct Edge { int orig, dest, peso; bool dirigida; };
+            vector<Edge> edges;
+
+            while (getline(in, linea)) {
+                if (!linea.empty() && linea.back() == '\r') linea.pop_back();
+                if (linea.empty()) continue;
+
+                vector<string> campos;
+                size_t start = 0;
+                for (size_t i = 0; i <= linea.size(); ++i) {
+                    if (i == linea.size() || linea[i] == ',') {
+                        campos.push_back(linea.substr(start, i - start));
+                        start = i + 1;
+                    }
+                }
+                if (campos.size() < 4) continue;
+
+                try {
+                    int orig = stoi(campos[0]);
+                    int dest = stoi(campos[1]);
+                    int peso = stoi(campos[2]);
+                    string flag = campos[3];
+                    while (!flag.empty() && isspace((unsigned char)flag.back())) flag.pop_back();
+                    bool dirigida = (flag == "True" || flag == "true" || flag == "1");
+
+                    edges.push_back({ orig, dest, peso, dirigida });
+                }
+                catch (const std::exception&) {
+                    continue;
+                }
+            }
+            std::map<int, int> idToIdx;
+            auto getId = [&](int idOrig) -> int {
+                auto it = idToIdx.find(idOrig);
+                if (it != idToIdx.end()) return it->second;
+                int nuevo = (int)idToIdx.size();
+                idToIdx[idOrig] = nuevo;
+                return nuevo;
+                };
+            for (auto& e : edges) { getId(e.orig); getId(e.dest); }
+
+            vertices = (int)idToIdx.size();
+            aristas = (int)edges.size();
+            ady.assign(vertices, {});
+            for (auto& e : edges) {
+                int o = getId(e.orig);
+                int d = getId(e.dest);
+                ady[o].push_back({ d, e.peso });
+                if (!e.dirigida) ady[d].push_back({ o, e.peso });
+            }
+            return true;
+        }
+
         istringstream in(contenido);
         in >> vertices >> aristas;
         ady.assign(vertices, {});
@@ -78,6 +144,7 @@ bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& arist
         }
         return true;
     }
+
     return false;
 }
 
