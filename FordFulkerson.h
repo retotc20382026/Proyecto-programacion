@@ -12,5 +12,3 @@ private:
 public:
     static void UtilizarFordFulkerson(const wstring& arch);
 };
-};
-
