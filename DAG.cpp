@@ -73,6 +73,7 @@ void DAG::UtilizarDAG(const wstring& arch) {
     int vertices, inic, fin;
     vector<vector<pair<int, int>>> ady;
     if (LecturaArchivo::leerDAG(arch, vertices, ady)) {
+        cout << "Ingresa el nodo de origen y de destino con índice basado en 0:";
         cin >> inic >> fin;
         if (inic < 0 || inic >= vertices || fin < 0 || fin >= vertices) {
             cout << "Nodo fuera de rango\n";

@@ -43,6 +43,7 @@ long long KMP::buscarKMP(const string& texto, const string& patron, int* pi) {
 
 void KMP::UtilizarKMP(const wstring& arch) {
     string texto = LecturaArchivo::leerKMP(arch);
+    cout << "Ingresa un patrón que esté formado por V, R y B:";
     string patron = "";
     cin >> patron;
 

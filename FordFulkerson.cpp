@@ -60,6 +60,7 @@ void FordFulkerson::UtilizarFordFulkerson(const wstring& arch) {
     vector<int> cap;
     if (LecturaArchivo::leerFordFulkerson(arch, vertices, cap)) {
         int fuente, sumidero;
+        cout << "Ingresa el nodo de origen y de destino con índice basado en 0:";
         cin >> fuente >> sumidero;
         if (fuente < 0 || fuente >= vertices || sumidero < 0 || sumidero >= vertices || fuente == sumidero) {
             cout << "Fuente o sumidero invalidos\n";

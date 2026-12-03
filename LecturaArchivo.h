@@ -15,8 +15,9 @@ class LecturaArchivo
 private:
 	static bool terminaconCSV(const std::wstring& str);
 	static bool leerarchivo(const fs::path& ruta, std::string& cad);
-	static wstring stringawstring(const string& s);
+	
 public:
+	static wstring stringawstring(const string& s);
 	static bool leerDAG(const wstring& arch, int& vertices, vector<vector<pair<int, int>>>& ady);
 	static bool leerFordFulkerson(const wstring& arch, int& vertices, vector<int>& cap);
 	static fs::path base;

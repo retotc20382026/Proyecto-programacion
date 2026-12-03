@@ -32,7 +32,7 @@ void Mochila::mtdmochila(const Objeto* objs, int n, int lim) {
             }
         }
 
-        std::cout << "Valor máximo: " << dp[(n - 1) * tam + lim] << "\n";
+        std::wcout << LecturaArchivo::stringawstring("Valor máximo: ") << dp[(n - 1) * tam + lim] << L"\n";
         std::cout << "Suministros cargados: ";
 
         int j = lim;
@@ -58,6 +58,7 @@ void Mochila::mtdmochila(const Objeto* objs, int n, int lim) {
 
 void Mochila::UtilizarMochila(const wstring& arch) {
     int lim;
+    wcout << LecturaArchivo::stringawstring("Ingresa el límite de la mochila:");
     cin >> lim;
     
     vector<int> pss;

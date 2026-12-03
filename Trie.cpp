@@ -77,6 +77,7 @@ void Trie::UtilizarTrie(const wstring& arch) {
     for (const auto& c : clls) {
         insertar(raiz, c);
     }
+    cout << "Ingresa un prefijo:";
     wstring prefijo;
     wcin >> prefijo;
     vector<wstring> top = autocompletar(raiz, prefijo);
