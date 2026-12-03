@@ -6,7 +6,7 @@ class Kruskal
 {
 private:
 	struct Arista {
-		char n1, n2;
+		int n1, n2;
 		int costo;
 	};
 	static std::vector<int> padre;
