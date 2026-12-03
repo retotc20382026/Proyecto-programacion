@@ -81,19 +81,23 @@ bool LecturaArchivo::leerDijkstra(const wstring& arch, int& vertices, int& arist
     return false;
 }
 
-bool LecturaArchivo::leerKruskal(const wstring& arch, vector<char>& inic, vector<char>& fin, vector<int>& nums) {
+bool LecturaArchivo::leerKruskal(const wstring& arch, int& vertices, vector<int>& inic, vector<int>& fin, vector<int>& nums) {
     inic.clear();
     fin.clear();
     nums.clear();
     std::string contenido;
     if (leerarchivo(base / arch, contenido)) {
         istringstream in(contenido);
-        char inicc, finn;
-        int n;
-        while (in >> inicc >> finn >> n) {
-            inic.push_back(inicc);
-            fin.push_back(finn);
-            nums.push_back(n);
+        int aristas;
+        in >> vertices >> aristas;
+        for (int i = 0; i < aristas; i++) {
+            int orig, dest, n;
+            in >> orig >> dest >> n;
+            if (orig >= 0 && orig < vertices && dest >= 0 && dest < vertices) {
+                inic.push_back(orig);
+                fin.push_back(dest);
+                nums.push_back(n);
+            }
         }
         return true;
     }
@@ -154,6 +158,22 @@ bool LecturaArchivo::leerFordFulkerson(const wstring& arch, int& vertices, vecto
     }
     return false;
 }
-void LecturaArchivo::leerAgenteViajero(const wstring& arch, vector<vector<int>>& mat) {
+bool LecturaArchivo::leerAgenteViajero(const wstring& arch, vector<vector<int>>& mat) {
+    mat.clear();
+    std::string contenido;
+    if (leerarchivo(base / arch, contenido)) {
+        istringstream in(contenido);
+        int n;
+        in >> n;
+        mat.assign(n, vector<int>(n, 0));
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                in >> mat[i][j];
+            }
+        }
+        return true;
+    }
+    return false;
+}
 
 }
