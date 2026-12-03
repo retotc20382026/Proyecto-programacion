@@ -9,7 +9,9 @@
 #include "Trie.h"
 #include "KMP.h"
 #include "Dijkstra.h"
+#include "DAG.h"
 #include "Kruskal.h"
+#include "FordFulkerson.h"
 #include "Mochila.h"
 #include "AgenteViajero.h"
 
@@ -151,7 +153,7 @@ int Menu::Correr(int argc, char* argv[]) {
               break;
         }
         case 4: {
-            //Implementar DAG
+            DAG::UtilizarDAG(L"dag.txt");
             esperarenter();
             break;
         }
@@ -161,7 +163,7 @@ int Menu::Correr(int argc, char* argv[]) {
             break;
         }
         case 6: {
-            //Implementar Ford-Fulkerson
+            FordFulkerson::UtilizarFordFulkerson(L"fordfulkerson.txt");
             esperarenter();
             break;
         }
