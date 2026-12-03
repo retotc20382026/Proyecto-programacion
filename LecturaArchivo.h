@@ -17,7 +17,8 @@ private:
 	static bool leerarchivo(const fs::path& ruta, std::string& cad);
 	static wstring stringawstring(const string& s);
 public:
-
+	static bool leerDAG(const wstring& arch, int& vertices, vector<vector<pair<int, int>>>& ady);
+	static bool leerFordFulkerson(const wstring& arch, int& vertices, vector<int>& cap);
 	static fs::path base;
 	static fs::path directorioBase(const char* argv0);
 	static vector<wstring> leerTrie(const wstring& arch);
