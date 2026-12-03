@@ -37,7 +37,7 @@ int FordFulkerson::mtdfordfulkerson(int* resid, const int nt, const int fuente, 
     int* padre = new int[nt];
     int flujoMax = 0;
 
-    while (bfs(resid, nt, fuente, sumidero, padre)) 
+    while (bfs(resid, nt, fuente, sumidero, padre)) {
         int flujo = INT_MAX;
         for (int v = sumidero; v != fuente; v = padre[v]) {
             int u = padre[v];
