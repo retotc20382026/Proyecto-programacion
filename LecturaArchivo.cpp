@@ -175,5 +175,3 @@ bool LecturaArchivo::leerAgenteViajero(const wstring& arch, vector<vector<int>>&
     }
     return false;
 }
-
-}
