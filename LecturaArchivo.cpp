@@ -117,6 +117,43 @@ bool LecturaArchivo::leerMochila(const wstring& arch, vector<int>& pss, vector<f
     return false;
 }
 
+bool LecturaArchivo::leerDAG(const wstring& arch, int& vertices, vector<vector<pair<int, int>>>& ady) {
+    std::string contenido;
+    if (leerarchivo(base / arch, contenido)) {
+        istringstream in(contenido);
+        int aristas;
+        in >> vertices >> aristas;
+        ady.assign(vertices, {});
+        for (int i = 0; i < aristas; i++) {
+            int orig, dest, peso;
+            in >> orig >> dest >> peso;
+            if (orig >= 0 && orig < vertices && dest >= 0 && dest < vertices) {
+                ady[orig].push_back({ dest, peso });  
+            }
+        }
+        return true;
+    }
+    return false;
+}
+
+bool LecturaArchivo::leerFordFulkerson(const wstring& arch, int& vertices, vector<int>& cap) {
+    std::string contenido;
+    if (leerarchivo(base / arch, contenido)) {
+        istringstream in(contenido);
+        int aristas;
+        in >> vertices >> aristas;
+        cap.assign(vertices * vertices, 0); 
+        for (int i = 0; i < aristas; i++) {
+            int orig, dest, c;
+            in >> orig >> dest >> c;
+            if (orig >= 0 && orig < vertices && dest >= 0 && dest < vertices) {
+                cap[orig * vertices + dest] += c; 
+            }
+        }
+        return true;
+    }
+    return false;
+}
 void LecturaArchivo::leerAgenteViajero(const wstring& arch, vector<vector<int>>& mat) {
 
 }
