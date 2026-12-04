@@ -228,6 +228,67 @@ static void pruebasAgenteViajero() {
     revisar("Agente Viajero: una sola ciudad es matriz invalida", ejecutar(viajero, ""), "Matriz invalida");
 }
 
+// Lector CSV de LecturaArchivo (formato oficial del profesor).
+// El lector renumera los IDs en orden de aparicion desde 0, por eso las
+// pruebas teclean indices internos: en los datos del profesor el ID 1 es el 0
+// y el ID 5 es el 4.
+static void pruebasLecturaCSV() {
+    escribirArchivo("calles.csv",
+        "Origen_ID,Destino_ID,Distancia_Metros,Es_Un_Sentido\n1,2,250,False\n1,3,600,True\n2,4,800,False\n"
+        "3,4,750,False\n4,5,1200,True\n3,6,1500,False\n4,6,1100,False\n1,7,900,True\n7,13,1500,False\n"
+        "2,12,400,False\n12,10,2200,True\n10,15,1300,False\n15,1,850,False\n6,8,1400,False\n8,3,1600,True\n"
+        "4,11,650,False\n11,6,500,False\n5,14,800,False\n14,9,450,False\n9,6,2100,True\n14,4,1300,False\n"
+        "7,1,950,True\n");
+    auto dijkstra = [] { Dijkstra::UtilizarDijkstra(L"calles.csv"); };
+
+    std::string salida = ejecutar(dijkstra, "0 4\n");
+    revisar("CSV (profesor): Palacio de Gobierno a Estadio cuesta 2250", salida, "Costo total: 2250");
+    revisar("CSV (profesor): la ruta usa la calle 4->5 de un solo sentido", salida, "0 -> 1 -> 3 -> 4");
+
+    salida = ejecutar(dijkstra, "4 0\n");
+    revisar("CSV (profesor): de regreso respeta los sentidos y cuesta 3150", salida, "Costo total: 3150");
+    revisar("CSV (profesor): de regreso no usa la calle 4->5 en contra", salida, "4 -> 3 ->", false);
+    revisar("CSV: nodo fuera de rango no tiene ruta", ejecutar(dijkstra, "0 99\n"), "No hay ruta");
+
+    // Calle de un solo sentido: se puede ir pero no regresar
+    escribirArchivo("sentido.csv",
+        "Origen_ID,Destino_ID,Distancia_Metros,Es_Un_Sentido\n10,20,300,True\n20,30,100,False\n");
+    auto sentido = [] { Dijkstra::UtilizarDijkstra(L"sentido.csv"); };
+    revisar("CSV: un solo sentido permite ir de 10 a 30", ejecutar(sentido, "0 2\n"), "Costo total: 400");
+    revisar("CSV: un solo sentido impide regresar de 30 a 10", ejecutar(sentido, "2 0\n"), "No hay ruta");
+    revisar("CSV: doble sentido permite regresar de 30 a 20", ejecutar(sentido, "2 1\n"), "Costo total: 100");
+
+    // Saltos de linea de Windows, una linea mal formada y una linea vacia
+    escribirArchivo("windows.csv",
+        "Origen_ID,Destino_ID,Distancia_Metros,Es_Un_Sentido\r\n1,2,203,False\r\nlinea,rota\r\n\r\n"
+        "2,3,738,False\r\n");
+    revisar("CSV: tolera saltos de Windows y descarta lineas mal formadas",
+            ejecutar([] { Dijkstra::UtilizarDijkstra(L"windows.csv"); }, "0 2\n"), "Costo total: 941");
+}
+
+// Dataset real de Toluca (OpenStreetMap) en datos/toluca, relativo a la raiz del repo.
+// Si la carpeta no existe (por ejemplo al correr desde otra ruta) las pruebas se omiten.
+static void pruebasDatasetToluca() {
+    fs::path carpeta = fs::current_path() / "datos" / "toluca";
+    if (fs::exists(carpeta / "calles.csv")) {
+        fs::path baseOriginal = LecturaArchivo::base;
+        LecturaArchivo::base = carpeta;
+        auto toluca = [] { Dijkstra::UtilizarDijkstra(L"calles.csv"); };
+
+        // Palacio de Gobierno es el ID 77550 (indice 77549); Estadio Nemesio Diez es el ID 22671 (indice 22670)
+        revisar("Toluca: Palacio de Gobierno a Estadio cuesta 2338 m",
+                ejecutar(toluca, "77549 22670\n"), "Costo total: 2338\n");
+        revisar("Toluca: Estadio a Palacio de Gobierno cuesta 1684 m (otros sentidos)",
+                ejecutar(toluca, "22670 77549\n"), "Costo total: 1684\n");
+        revisar("Toluca: Terminal a Ciudad Universitaria cuesta 3307 m",
+                ejecutar(toluca, "2468 24169\n"), "Costo total: 3307\n");
+
+        LecturaArchivo::base = baseOriginal;
+    } else {
+        std::cout << "[OMITIDA] Dataset de Toluca: no se encontro datos/toluca/calles.csv\n";
+    }
+}
+
 int main() {
     LecturaArchivo::base = fs::temp_directory_path() / "pruebas_proyecto";
     fs::create_directories(LecturaArchivo::base);
@@ -240,6 +301,8 @@ int main() {
     pruebasDAG();
     pruebasFordFulkerson();
     pruebasAgenteViajero();
+    pruebasLecturaCSV();
+    pruebasDatasetToluca();
 
     std::cout << "\n" << (pruebasCorridas - pruebasFallidas) << " de "
               << pruebasCorridas << " pruebas pasaron\n";

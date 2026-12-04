@@ -1,0 +1,10 @@
+[out:json][timeout:180];
+// Calles del municipio de Toluca, Estado de Mexico.
+// La caja (sur, oeste, norte, este) evita traer otras ciudades llamadas Toluca (por ejemplo, la de Illinois).
+area["name"="Toluca"]["boundary"="administrative"]->.ciudad;
+(
+  way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"](area.ciudad)(19.0,-100.0,19.6,-99.3);
+);
+out body;
+>;
+out skel qt;
